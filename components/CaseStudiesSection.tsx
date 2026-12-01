@@ -5,56 +5,57 @@ export function CaseStudiesSection() {
     {
       title: "Event-Driven Email Sync Architecture",
       category: "Distributed Systems",
-      patternBadge: "Hours → Seconds",
+      patternBadge: "2.5h → 30s",
       className: "col-span-1 md:col-span-2 lg:col-span-1",
       overview:
-        "Re-architected a legacy polling engine into an event-driven pipeline using OAuth mailbox push notifications, RabbitMQ message queues, and time-and-size bounded consumer micro-batching, cutting reply detection latency from hours to seconds.",
+        "Replaced high-overhead IMAP polling with an event-driven webhook pipeline using RabbitMQ and consumer micro-batching, cutting reply detection latency from 2.5 hours to 30 seconds.",
       patterns: [
-        "Time-and-count bounded micro-batching (10–60s window or size thresholds) to eliminate redundant inbox connections.",
-        "RabbitMQ manual ACK confirmations ensuring zero event loss during worker crash or failover.",
-        "Tiered priority queues separating high-throughput OAuth webhooks from legacy polling mailboxes.",
+        "Flushed event micro-batches whenever the count threshold was reached or the time window expired, balancing write efficiency against latency.",
+        "Deterministic idempotency keys (message ID + thread ID) with bulk upserts to prevent duplicate writes during worker crashes.",
+        "Manual acknowledgments after database commits paired with idempotent bulk upserts to handle safe message redelivery during worker crashes.",
       ],
       techStack: [
         "RabbitMQ",
-        "OAuth Webhooks",
-        "IMAP/SMTP"
+        "Webhooks",
+        "MongoDB",
       ],
     },
     {
       title: "OAuth-Secured Model Context Protocol (MCP) Server",
       category: "AI Infrastructure",
-      patternBadge: "OAuth 2.0 Scoped",
+      patternBadge: "OAuth 2.0 + RBAC",
       className: "col-span-1",
       overview:
-        "Architected and deployed a remote MCP server with OAuth 2.0 token scoping, enabling external AI clients and internal automated support agents to safely query real-time user context and execute actions.",
+        "Built a remote MCP server with OAuth 2.0 token verification and role-based tool scoping, allowing external AI clients and internal agents to safely interact with live CRM state.",
       patterns: [
-        "Transport-level OAuth 2.0 token enforcement strictly preventing tenant cross-talk or prompt injection leaks.",
-        "Unified tool schema abstraction allowing both internal support bots and external LLM clients to discover and invoke endpoints safely.",
-        "Granular permission scoping mapping customer roles directly to executable backend tool actions.",
+        "Transport-level OAuth 2.0 token validation with scope claims, preventing cross-tenant access and unauthorized tool calls.",
+        "Strict input validation with Zod schemas on every tool parameter to block malformed or malicious payloads.",
+        "Audience validation and least-privilege tool discovery mapping customer roles directly to executable endpoints.",
       ],
       techStack: [
         "TypeScript",
         "MCP",
-        "OAuth 2.0"
+        "OAuth 2.0",
+        "Zod",
       ],
     },
     {
       title: "Multi-Tenant E-Commerce Voice RAG Agent",
       category: "Applied AI & Voice",
-      patternBadge: "Namespace Isolated",
+      patternBadge: "Tenant Isolated",
       className: "col-span-1",
       overview:
-        "Engineered a real-time conversational voice agent for Shopify merchants using telephony orchestration and namespace-isolated vector search to deliver low-latency, context-aware customer support.",
+        "Built a conversational voice support agent for Shopify merchants using low-latency streaming telephony and namespace-isolated vector search for real-time customer inquiries.",
       patterns: [
-        "Deterministic Pinecone namespace isolation ensuring 100% tenant boundary security and targeted vector search.",
-        "Compact chunking strategy with streaming token integration to maintain sub-second voice conversational cadence.",
-        "Event-driven vector invalidation and upsert pipeline synchronized with merchant catalog and policy updates.",
+        "Pinecone namespace isolation deriving query scope directly from authenticated merchant identity.",
+        "Decoupled streaming audio path (Vapi/Twilio WebSockets) from asynchronous catalog sync to minimize voice response latency.",
+        "Webhook-driven vector upsert and cache invalidation pipeline keeping product inventory and store policies in sync.",
       ],
       techStack: [
         "Vapi",
         "Twilio",
+        "Pinecone",
         "LangChain",
-        "Pinecone"
       ],
     },
   ];

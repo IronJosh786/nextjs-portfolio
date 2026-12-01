@@ -13,7 +13,7 @@ export function SkillCard({
     <div className="col-span-1 h-full w-full">
       <Card className="h-full p-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="h-10 w-10 grid place-items-center rounded-md bg-primary text-primary-foreground">
+          <div className="h-10 w-10 shrink-0 aspect-square grid place-items-center rounded-md bg-primary text-primary-foreground">
             <Icon className="h-6 w-6" />
           </div>
           <h3>{title}</h3>

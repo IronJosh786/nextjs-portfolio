@@ -9,10 +9,9 @@ export function ContactSection() {
         <Card className="p-8 md:p-12">
           <h2 className="mb-4">Let&apos;s build something great!</h2>
           <p className="mb-8">
-            Open to discussing high-throughput distributed backends, event-driven
-            messaging pipelines, and applied AI systems opportunities. Feel free
-            to reach out to connect or discuss your team&apos;s engineering
-            challenges.
+            I&apos;m always open to discussing backend reliability, early-stage
+            engineering challenges, or interesting startup roles. Feel free
+            to reach out to connect or discuss your team&apos;s problems.
           </p>
           <div>
             <Button asChild>

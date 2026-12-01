@@ -10,10 +10,10 @@ export function AboutSection() {
       </div>
       <div>
         <p className="mb-8 text-lg">
-          I build high-throughput distributed backends, event-driven messaging
-          pipelines, and production AI agents. Currently scaling backend
-          infrastructure, OAuth-secured MCP servers, and multi-tenant RAG
-          systems at FutureBlink.
+          I build web products and reliable backend systems. At FutureBlink, I work
+          on high-volume email pipelines, database performance, remote MCP servers,
+          and voice AI agents. I care about clean architecture, handling worker
+          crashes properly, and shipping code that holds up under load.
         </p>
       </div>
       <div>

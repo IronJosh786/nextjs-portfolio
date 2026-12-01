@@ -8,41 +8,39 @@ export function ProjectsSection() {
       title: "Quiz Master",
       description: (
         <p>
-          A dynamic,{" "}
-          <span className="text-foreground font-medium">real-time multiplayer</span>{" "}
-          web application that allows users to join or host engaging quiz rooms.
-          Participants can compete by answering{" "}
-          <span className="text-foreground font-medium">AI-generated questions</span>{" "}
-          on a variety of topics, providing an interactive and competitive experience.
+          Multiplayer trivia platform with{" "}
+          <span className="text-foreground font-medium">real-time room state synchronization</span>{" "}
+          over WebSockets. Handles room lifecycles, live score broadcasts, and reconnection state in Node.js, with{" "}
+          <span className="text-foreground font-medium">AI question generation</span>{" "}
+          piped from Gemini API and cached in PostgreSQL.
         </p>
       ),
       image: QuizMaster,
       repo: "https://github.com/IronJosh786/multiplayer-quiz-game",
       preview: "https://quiz.faizanejaz.com/",
       techStack: [
-        "Google Gemini API",
-        "Cloudflare Workers",
-        "React",
+        "WebSockets",
         "Express",
         "PostgreSQL",
         "Prisma",
-        "WebSockets",
+        "Gemini API",
+        "React",
       ],
     },
     {
       title: "Wings In Progress",
       description: (
         <p>
-          A comprehensive application that provides{" "}
-          <span className="text-foreground font-medium">aspiring pilots</span> a platform to{" "}
+          Flight training logbook built for{" "}
+          <span className="text-foreground font-medium">student pilots</span>. Features{" "}
           <span className="text-foreground font-medium">
-            track their flight training progress
-          </span>
-          . It simplifies essential tasks like{" "}
-          <span className="text-foreground font-medium">
-            logging flights, tracking progress, and analyzing performance metrics
+            MongoDB aggregation pipelines
           </span>{" "}
-          through an intuitive user interface.
+          to calculate flight hour totals and cross-country requirements, with{" "}
+          <span className="text-foreground font-medium">
+            validated input schemas and authenticated session handling
+          </span>{" "}
+          in Next.js.
         </p>
       ),
       image: WingsInProgress,
@@ -50,11 +48,9 @@ export function ProjectsSection() {
       preview: "https://wings-in-progress.vercel.app/",
       techStack: [
         "Next.js",
+        "TypeScript",
         "MongoDB",
         "Mongoose",
-        "React",
-        "React Query",
-        "TypeScript",
         "NextAuth.js",
         "Zod",
       ],

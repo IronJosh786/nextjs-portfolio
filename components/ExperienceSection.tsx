@@ -14,7 +14,7 @@ function SalesBlinkPopoverCard() {
       <PopoverContent>
         <div className="flex flex-col gap-2">
           <div className="flex gap-2 items-center">
-            <div className="relative h-10 w-12">
+            <div className="relative h-10 w-12 shrink-0">
               <Image
                 src={SalesBlink}
                 placeholder="blur"
@@ -47,73 +47,58 @@ function SalesBlinkPopoverCard() {
 export function ExperienceSection() {
   const responsibilities = [
     <div className="text-muted-foreground" key="r1">
-      Led <span className="text-foreground font-medium">backend scalability</span>{" "}
-      initiatives for <SalesBlinkPopoverCard /> by implementing{" "}
+      Built a{" "}
       <span className="text-foreground font-medium">
-        distributed locking via atomic MongoDB operations with stale-lock recovery
-      </span>
-      , enabling{" "}
-      <span className="text-foreground font-medium">horizontal scaling</span>{" "}
-      across microservices while eliminating race conditions and duplicate email
-      dispatches.
+        three-stage batch-claiming mechanism in MongoDB
+      </span>{" "}
+      for <SalesBlinkPopoverCard /> using bounded candidate pre-fetching, conditional updates with worker claim IDs, and stale-lease recovery to coordinate horizontally scaled workers and prevent concurrent duplicate claims.
     </div>,
 
     <div className="text-muted-foreground" key="r2">
-      Drove{" "}
+      Resolved API bottlenecks by replacing N+1 query loops with{" "}
       <span className="text-foreground font-medium">
-        API performance optimizations
-      </span>{" "}
-      by eliminating N+1 queries via{" "}
-      <span className="text-foreground font-medium">
-        batched set-based database lookups
+        batched database lookups
       </span>
-      , adding targeted{" "}
-      <span className="text-foreground font-medium">ESR compound indexes</span>,
-      and implementing a bounded in-memory FIFO cache, boosting throughput by{" "}
-      <span className="text-foreground font-medium">up to 5x</span> and slashing
-      response times by{" "}
-      <span className="text-foreground font-medium">90%</span>.
+      , restructuring compound MongoDB indexes around{" "}
+      <span className="text-foreground font-medium">Equality-Sort-Range (ESR)</span> rules, 
+      and caching frequent reads with TTL eviction, improving response times by up to 90% and handling 5x the request throughput under load.
     </div>,
 
     <div className="text-muted-foreground" key="r3">
-      Architected and deployed an{" "}
+      Built a remote{" "}
       <span className="text-foreground font-medium">
-        OAuth-secured Model Context Protocol (MCP) server
+        Model Context Protocol (MCP) server
       </span>{" "}
-      with strict transport-level token scoping, enabling external AI clients and
-      internal automated support agents to safely query real-time user context and
-      execute scoped actions.
+      using OAuth 2.0 token validation and role-based tool authorization, enabling external AI clients and support agents to execute approved CRM actions with least-privilege access.
     </div>,
 
     <div className="text-muted-foreground" key="r4">
-      Re-architected the{" "}
+      Reworked the{" "}
       <span className="text-foreground font-medium">
-        email response tracking engine
+        email reply tracking pipeline
       </span>{" "}
-      by introducing{" "}
+      from slow IMAP polling to{" "}
       <span className="text-foreground font-medium">
-        OAuth mailbox push webhooks
+        OAuth push webhooks and RabbitMQ
       </span>
-      ,{" "}
+      . Flushed consumer micro-batches whenever the count threshold was reached or the time window expired, paired with idempotent database upserts, bringing reply detection latency down from{" "}
       <span className="text-foreground font-medium">
-        RabbitMQ message queues
-      </span>
-      , and time-and-size bounded consumer micro-batching alongside tiered
-      SMTP/IMAP polling, cutting reply detection latency from{" "}
-      <span className="text-foreground font-medium">hours to seconds</span>.
+        2.5 hours to 30 seconds
+      </span>{" "}
+      while smoothing database write load.
     </div>,
 
     <div className="text-muted-foreground" key="r5">
-      Engineered a{" "}
+      Built a{" "}
       <span className="text-foreground font-medium">
-        multi-tenant, RAG-based AI voice agent
+        multi-tenant voice agent for Shopify merchants
       </span>{" "}
-      for Shopify merchants using{" "}
+      using{" "}
       <span className="text-foreground font-medium">
-        Vapi, Twilio, LangChain, and Pinecone
+        Vapi and Twilio
       </span>{" "}
-      (with per-merchant namespace isolation), delivering low-latency,
-      context-aware customer support.
+      for streaming audio, paired with Pinecone for catalog search isolated by merchant namespaces. 
+      Optimized streaming response latency while strictly scoping vector search to authenticated store catalogs.
     </div>,
   ];
 
